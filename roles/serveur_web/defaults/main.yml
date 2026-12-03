@@ -1,0 +1,6 @@
+---
+port_ecoute: 8008
+nom_serveur: "{{ inventory_hostname }}"
+racine_documents: /var/www/site1
+delai_keepalive: 65
+nom_site: site1
