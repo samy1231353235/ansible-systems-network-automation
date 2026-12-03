@@ -1,0 +1,4 @@
+---
+racine_web: "{{ '/usr/share/nginx/html' if ansible_os_family == 'RedHat' else '/var/www/html' }}"
+service_ntp: "{{ 'chronyd' if ansible_os_family == 'RedHat' else 'chrony' }}"
+conf_ntp: "{{ '/etc/chrony.conf' if ansible_os_family == 'RedHat' else '/etc/chrony/chrony.conf' }}"
