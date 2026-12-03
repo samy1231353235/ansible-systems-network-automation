@@ -1,0 +1,20 @@
+---
+- name: Sauvegarder la configuration des routeurs
+  hosts: routeurs
+  gather_facts: false
+
+  tasks:
+    - name: le répertoire de sauvegarde existe
+      file:
+        path: ./sauvegardes
+        state: directory
+      delegate_to: localhost
+      run_once: true
+
+    - name: la configuration courante est sauvegardée
+      cisco.ios.ios_config:
+        backup: true
+        backup_options:
+          filename: "{{ inventory_hostname }}-{{ '%Y-%m-%d' | strftime }}.cfg"
+          dir_path: ./sauvegardes
+...
