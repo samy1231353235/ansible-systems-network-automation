@@ -1,0 +1,44 @@
+---
+- name: nginx est installé
+  package:
+    name: nginx
+    state: present
+
+- name: nginx est démarré et actif au boot
+  service:
+    name: nginx
+    state: started
+    enabled: true
+
+- name: le pare-feu laisse passer le port du site (AlmaLinux seulement)
+  ansible.posix.firewalld:
+    port: "{{ port_ecoute }}/tcp"
+    permanent: true
+    immediate: true
+    state: enabled
+  when: ansible_os_family == 'RedHat'
+
+- name: la racine des documents existe
+  file:
+    path: "{{ racine_documents }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: la page d'accueil est générée depuis le gabarit
+  template:
+    src: index.html.j2
+    dest: "{{ racine_documents }}/index.html"
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: la configuration du site est générée depuis le gabarit
+  template:
+    src: site.conf.j2
+    dest: "/etc/nginx/conf.d/{{ nom_site }}.conf"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: redémarrer nginx
