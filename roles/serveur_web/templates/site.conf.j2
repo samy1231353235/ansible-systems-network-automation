@@ -1,0 +1,7 @@
+# Fichier géré par Ansible : ne pas modifier à la main
+server {
+    listen {{ port_ecoute }};
+    server_name {{ nom_serveur }};
+    root {{ racine_documents }};
+    keepalive_timeout {{ delai_keepalive }};
+}
