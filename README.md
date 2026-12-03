@@ -44,3 +44,11 @@ Review network changes before applying them: changes may interrupt connectivity.
 The academic project included web deployment, router backup/configuration and connectivity verification. The verification playbook checks HTTP 200 responses and expected up/up router interfaces. Independent execution logs and a repeat-run idempotence result are not yet published; no fresh execution was performed during this portfolio revision.
 
 Keep Vault credentials and any password file local. Verify SSH host identity. Do not publish live device configurations or unredacted backups. The revised setup instructions have not been rerun. Portfolio documentation edited with AI assistance.
+
+## Related academic case studies
+
+Additional independent labs, documented separately from this repository's original project:
+
+- [Proxmox VE — High Availability Cluster](docs/academic-case-studies/proxmox-high-availability-cluster.md)
+- [Infrastructure Monitoring — Prometheus, Grafana and Nagios](docs/academic-case-studies/infrastructure-monitoring-stack.md)
+- [Defensive Network Traffic and File Integrity Analysis](docs/academic-case-studies/cybersecurity-lab-assessments.md)
