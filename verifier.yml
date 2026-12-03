@@ -1,0 +1,34 @@
+---
+- name: Vérifier les deux sites web
+  hosts: web
+  become: false
+  tasks:
+    - name: Le site 1 répond sur le port 8008
+      ansible.builtin.uri:
+        url: "http://{{ ansible_host }}:8008"
+        status_code: 200
+      delegate_to: localhost
+
+    - name: Le site 2 répond sur le port 8009
+      ansible.builtin.uri:
+        url: "http://{{ ansible_host }}:8009"
+        status_code: 200
+      delegate_to: localhost
+
+- name: Vérifier les interfaces des routeurs Cisco
+  hosts: routeurs
+  gather_facts: false
+  tasks:
+    - name: Les interfaces du routeur sont vérifiées
+      cisco.ios.ios_command:
+        commands:
+          - show ip interface brief
+      register: etat
+
+    - name: Les interfaces actives avec une adresse IP sont opérationnelles
+      ansible.builtin.assert:
+        that:
+          - "etat.stdout[0] is search(item.nom ~ '\\s+' ~ item.ip ~ '\\s+YES\\s+\\S+\\s+up\\s+up')"
+        fail_msg: "L'interface {{ item.nom }} n'est pas up/up."
+        success_msg: "L'interface {{ item.nom }} est up/up."
+      loop: "{{ interfaces | selectattr('actif') | selectattr('ip', 'defined') | list }}"
