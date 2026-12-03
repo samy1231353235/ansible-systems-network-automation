@@ -1,0 +1,15 @@
+---
+# Le même rôle, appliqué deux fois : le site 1 avec les valeurs de defaults/main.yml,
+# le site 2 avec trois valeurs remplacées. Ne modifiez pas ce fichier.
+
+- name: Les deux sites web de Fretlan Logistique
+  hosts: web
+  become: true
+  roles:
+    - role: serveur_web
+    - role: serveur_web
+      vars:
+        nom_site: site2
+        port_ecoute: 8009
+        racine_documents: /var/www/site2
+...
