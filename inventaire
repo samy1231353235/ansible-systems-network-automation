@@ -1,0 +1,11 @@
+[web]
+vm1 ansible_host=192.168.42.11 ansible_connection=local
+vm2 ansible_host=192.168.42.12 ansible_user=ansible
+
+[ntp]
+vm1
+vm2
+
+[routeurs]
+r1 ansible_host=192.168.42.21
+r2 ansible_host=192.168.42.22
