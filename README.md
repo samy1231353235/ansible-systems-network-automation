@@ -49,6 +49,6 @@ Keep Vault credentials and any password file local. Verify SSH host identity. Do
 
 Additional independent labs, documented separately from this repository's original project:
 
-- [Proxmox VE — High Availability Cluster](docs/academic-case-studies/proxmox-high-availability-cluster.md)
-- [Infrastructure Monitoring — Prometheus, Grafana and Nagios](docs/academic-case-studies/infrastructure-monitoring-stack.md)
-- [Defensive Network Traffic and File Integrity Analysis](docs/academic-case-studies/cybersecurity-lab-assessments.md)
+- [Proxmox VE — High Availability Cluster](https://github.com/samy1231353235/proxmox-high-availability-cluster)
+- [Infrastructure Monitoring — Prometheus, Grafana and Nagios](https://github.com/samy1231353235/infrastructure-monitoring-stack)
+- [Defensive Network Traffic and File Integrity Analysis](https://github.com/samy1231353235/cybersecurity-lab-assessments)
