@@ -6,7 +6,7 @@
   tasks:
     - name: le répertoire de sauvegarde existe
       file:
-        path: {{ playbook_dir }}/.local-lab/backups
+        path: "{{ playbook_dir }}/.local-lab/backups"
         state: directory
         mode: '0700'
       delegate_to: localhost
@@ -18,5 +18,5 @@
         backup: true
         backup_options:
           filename: "{{ inventory_hostname }}-{{ '%Y-%m-%d' | strftime }}.cfg"
-          dir_path: {{ playbook_dir }}/.local-lab/backups
+          dir_path: "{{ playbook_dir }}/.local-lab/backups"
 ...
