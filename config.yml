@@ -1,0 +1,40 @@
+---
+- name: Générer et déployer les configurations Cisco
+  hosts: routeurs
+  gather_facts: false
+
+  tasks:
+    - name: le répertoire des configurations générées existe
+      file:
+        path: ./genere
+        state: directory
+        mode: '0755'
+      delegate_to: localhost
+      run_once: true
+
+    - name: la configuration du routeur est générée
+      template:
+        src: templates/routeur.j2
+        dest: "./genere/{{ inventory_hostname }}.cfg"
+        mode: '0644'
+      delegate_to: localhost
+
+    - name: la configuration est déployée sur le routeur
+      cisco.ios.ios_config:
+        src: "./genere/{{ inventory_hostname }}.cfg"
+        defaults: true
+        save_when: modified
+
+    - name: les interfaces du routeur sont vérifiées
+      cisco.ios.ios_command:
+        commands:
+          - show ip interface brief
+      register: etat
+
+    - name: les interfaces actives avec une adresse IP sont opérationnelles
+      assert:
+        that:
+          - "etat.stdout[0] is search(item.nom ~ '\\s+' ~ item.ip ~ '\\s+YES\\s+\\S+\\s+up\\s+up')"
+        fail_msg: "L'interface {{ item.nom }} n'est pas up/up."
+        success_msg: "L'interface {{ item.nom }} est up/up."
+      loop: "{{ interfaces | selectattr('actif') | selectattr('ip', 'defined') | list }}"
