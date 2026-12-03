@@ -75,13 +75,13 @@ J'ai aussi utilisé Ansible Vault pour protéger les identifiants Cisco dans `gr
 
 ### Routeurs Cisco
 
-J'ai utilisé `sauvegarde.yml` pour enregistrer les configurations des routeurs dans le dossier `sauvegardes/`.
+Historiquement, les sauvegardes étaient dans `sauvegardes/`. Le playbook révisé écrit dans `.local-lab/backups/`.
 
 Les fichiers de sauvegarde commencent par deux lignes qui ne sont pas des commandes Cisco. Je les enlève avant de réutiliser les fichiers.
 
 Pour préparer le fichier de restauration de r1, je lance :
 
-"sed '/^Building configuration/d; /^Current configuration/d' sauvegardes/r1-2026-11-22.cfg > /tmp/r1-restauration.cfg"
+Example only: prepare a restoration file from a secure original backup kept outside Git; never use the redacted historical examples.
 
 Pour envoyer les commandes du fichier dans la configuration actuelle de r1, je lance :
 
@@ -113,7 +113,7 @@ Si je veux retirer un site, je dois supprimer son fichier de configuration nginx
 
 J'ai utilisé Ansible Vault pour chiffrer les identifiants des routeurs Cisco.
 
-Le fichier `.vault_pass` permet à Ansible de lire automatiquement ces identifiants pendant l'exécution. Je garde ce fichier protégé pour éviter que quelqu'un d'autre puisse accéder aux mots de passe.
+La procédure actuelle utilise --ask-vault-pass ; un éventuel fichier local de mot de passe doit rester hors Git. Je garde ce fichier protégé pour éviter que quelqu'un d'autre puisse accéder aux mots de passe.
 
 Les sauvegardes Cisco publiées contiennent des secrets masqués. Elles ne sont pas directement restaurables.
 

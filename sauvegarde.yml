@@ -6,15 +6,17 @@
   tasks:
     - name: le répertoire de sauvegarde existe
       file:
-        path: ./sauvegardes
+        path: {{ playbook_dir }}/.local-lab/backups
         state: directory
+        mode: '0700'
       delegate_to: localhost
       run_once: true
 
     - name: la configuration courante est sauvegardée
+      no_log: true
       cisco.ios.ios_config:
         backup: true
         backup_options:
           filename: "{{ inventory_hostname }}-{{ '%Y-%m-%d' | strftime }}.cfg"
-          dir_path: ./sauvegardes
+          dir_path: {{ playbook_dir }}/.local-lab/backups
 ...

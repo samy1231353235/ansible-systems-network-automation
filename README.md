@@ -28,7 +28,7 @@ ansible-playbook reseau.yml --ask-vault-pass
 ansible-playbook verifier.yml --ask-vault-pass
 ```
 
-Review network changes before applying them: changes may interrupt connectivity. The router backup files are sanitized and must not be used verbatim for restoration. Use original, secure local backups and console access for recovery.
+New generated configurations and raw backups are stored in ignored `.local-lab/` directories with restricted directory permissions. Previously tracked examples remain historical. Review network changes before applying them: changes may interrupt connectivity. The router backup files are sanitized and must not be used verbatim for restoration. Use original, secure local backups and console access for recovery.
 
 ## Repository contents
 - `roles/serveur_web/`: reusable Nginx role.

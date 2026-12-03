@@ -7,3 +7,6 @@ group_vars/routeurs/vault.yml
 *.log
 # Future raw backups must stay outside this repository.
 sauvegardes/*
+
+.local-lab/
+genere/*
