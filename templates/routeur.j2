@@ -1,0 +1,27 @@
+! Configuration generee par Ansible le {{ '%Y-%m-%d' | strftime }}
+hostname {{ hostname }}
+ip name-server {{ dns_server }}
+!
+{% for int in interfaces %}
+interface {{ int.nom }}
+ description {{ int.description }}
+{% if int.ip is defined %}
+ ip address {{ int.ip }} {{ int.masque }}
+{% else %}
+ no ip address
+{% endif %}
+{% if int.actif %}
+ no shutdown
+{% else %}
+ shutdown
+{% endif %}
+!
+{% endfor %}
+router eigrp {{ routage.as }}
+ eigrp router-id {{ routage.router_id }}
+ no auto-summary
+{% for r in routage.reseaux %}
+ network {{ r.adresse }}{{ (' ' ~ r.masque_inverse) if r.masque_inverse is defined else '' }}
+{% endfor %}
+!
+end
