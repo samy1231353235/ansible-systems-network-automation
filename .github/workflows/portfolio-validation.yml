@@ -1,0 +1,29 @@
+name: Portfolio validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check links, syntax and known secret patterns in reachable history
+        run: python3 scripts/portfolio_checks.py --history
+      - name: Install Ansible and collections
+        run: |
+          python3 -m pip install 'ansible-core>=2.17,<2.20'
+          ansible-galaxy collection install -r requirements.yml
+      - name: Syntax check only
+        run: |
+          cp group_vars/routeurs/vault.yml.example group_vars/routeurs/vault.yml
+          for playbook in site.yml reseau.yml verifier.yml facts.yml; do
+            ansible-playbook "$playbook" --syntax-check
+          done
