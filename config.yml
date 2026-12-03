@@ -6,7 +6,7 @@
   tasks:
     - name: le répertoire des configurations générées existe
       file:
-        path: {{ playbook_dir }}/.local-lab/generated
+        path: "{{ playbook_dir }}/.local-lab/generated"
         state: directory
         mode: '0700'
       delegate_to: localhost
