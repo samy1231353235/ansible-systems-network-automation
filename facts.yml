@@ -1,0 +1,14 @@
+---
+- name: Lire l'état des routeurs
+  hosts: routeurs
+  gather_facts: false
+
+  tasks:
+    - name: collecter les faits
+      cisco.ios.ios_facts:
+        gather_subset: all
+
+    - name: afficher un résumé
+      debug:
+        msg: "{{ ansible_net_hostname }} - IOS {{ ansible_net_version }} - {{ ansible_net_model }} - série {{ ansible_net_serialnum }}"
+...
